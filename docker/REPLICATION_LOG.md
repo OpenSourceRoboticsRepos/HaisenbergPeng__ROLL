@@ -4,23 +4,23 @@ year: 2022
 repo: HaisenbergPeng__ROLL
 url: https://github.com/HaisenbergPeng/ROLL
 commit: 9775240
-paper: ROLL: Long-Term Robust LiDAR-based Localization With Temporary Mapping in Changing Environments
+paper: "ROLL: Long-Term Robust LiDAR-based Localization With Temporary Mapping in Changing Environments"
 languages: C++, Python (bag conversion), MATLAB (evaluation)
-ros: ROS 1 Melodic (upstream: Kinetic)
+ros: "ROS 1 Melodic (upstream: Kinetic)"
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/fetch_nclt_sample.sh, docker/make_bag.py, docker/eval_loc.py, docker/launch/gtmapping_headless.launch, docker/launch/loc_headless.launch, docker/livox_ros_driver/
 base_image: ros:melodic-ros-base-bionic
-gpu_required: no
+gpu_required: "no"
 data: downloaded NCLT slices of 2012-02-02 and 2012-03-17 (GT csv, IMU+GPS csv from sensor tarballs, first ~0.6/0.4 GB of velodyne_hits.bin streamed from the tarballs; ~1.2 GB downloaded)
 demo: GT mapping on 254 s of NCLT 2012-02-02 -> ROLL localization (FAST_LIO + global matching + TMM + GTSAM fusion) on 182 s of 2012-03-17 -> ATE vs NCLT GT (Python port of matlab/errorDist.m)
 run_command: docker build -t osrr/haisenbergpeng__roll:demo . && docker run --rm --name osrr_roll -e ROS_MASTER_URI=http://localhost:11352 -v $PWD/nclt:/data osrr/haisenbergpeng__roll:demo
 result: success
-result_detail: 47-keyframe GT map from 2012-02-02; cross-session localization on 2012-03-17 (907 poses, 202 m, 1 TMM entry+merge): RMSE 0.242 m, max 0.74 m, 100 % < 1 m, 92.7 % < 0.5 m; [demo] RESULT: PASS
+result_detail: "47-keyframe GT map from 2012-02-02; cross-session localization on 2012-03-17 (907 poses, 202 m, 1 TMM entry+merge): RMSE 0.242 m, max 0.74 m, 100 % < 1 m, 92.7 % < 0.5 m; [demo] RESULT: PASS"
 fixes: Melodic from snapshots.ros.org; GTSAM 4.0.2 from source (cmake 3.10, no -S/-B); message-only livox_ros_driver stand-in for FAST_LIO fork; create FAST_LIO Log/ dir; headless launch copies with path args; wrapper for hard-coded paths in nclt_data2bag_BIN.py + truncated velodyne_hits.bin; poses.txt format mismatch between mapOptimizationGT (9 cols) and localization loader (8 cols); stop map node with rosnode kill so the keyframe save is not cut by roslaunch SIGTERM
 image_size: 2.96 GB
 build_minutes: 6
 work_minutes: 75
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
