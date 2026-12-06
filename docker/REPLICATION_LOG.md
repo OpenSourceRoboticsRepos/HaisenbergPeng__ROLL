@@ -112,7 +112,8 @@ Errors of 0.2-0.3 m are in the range the paper reports for ROLL on NCLT.
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2022/repos/HaisenbergPeng__ROLL
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/HaisenbergPeng__ROLL.git
+cd HaisenbergPeng__ROLL
 docker build --progress=plain -t osrr/haisenbergpeng__roll:demo .
 mkdir -p nclt   # any host dir; the demo downloads the slices into it if empty
 docker run --rm --name osrr_roll -e ROS_MASTER_URI=http://localhost:11352 \
